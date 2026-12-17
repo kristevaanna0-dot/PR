@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<title>ALVI PRODUCER — Artist Management</title>
+<style>
+:root{--bg:#09090b;--panel:#111115;--panel2:#17171d;--line:#292930;--text:#f4f4f5;--muted:#92929d;--silver:#c8c8d0;--accent:#e6e6eb;--green:#8bd5a8;--yellow:#e8c77b;--red:#e58d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#26262e 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{border-right:1px solid var(--line);padding:25px 16px;background:rgba(10,10,13,.94);position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-size:27px;font-weight:900;letter-spacing:7px;padding:8px 12px 4px}.brand-sub{font-size:9px;letter-spacing:3px;color:var(--muted);padding:0 13px 28px}
+.nav-label{font-size:10px;color:#6f6f79;letter-spacing:2px;padding:15px 12px 8px}
+.nav{width:100%;border:0;background:transparent;color:#a9a9b2;text-align:left;padding:12px;border-radius:10px;margin:2px 0;font-size:13px;display:flex;gap:12px;align-items:center}
+.nav:hover,.nav.active{background:#202027;color:white}.nav .ico{width:18px;text-align:center;color:#d2d2d8}
+.sidebar-foot{position:absolute;bottom:18px;left:20px;right:20px;color:#686872;font-size:10px;line-height:1.6}
+main{padding:30px clamp(16px,4vw,54px) 70px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:7px 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.pill{border:1px solid #3a3a43;border-radius:30px;padding:8px 12px;color:#c9c9d0;font-size:10px;letter-spacing:1px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#17171d,#101014);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.kpi-label{color:var(--muted);font-size:11px}.kpi{font-size:27px;font-weight:750;margin:12px 0 4px;letter-spacing:-1px}.kpi-note{font-size:10px;color:#777781}
+.card-title{font-size:14px;font-weight:700;margin:0 0 14px}.card-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-top:-7px;margin-bottom:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.line{height:1px;background:var(--line);margin:14px 0}
+.progress{height:7px;background:#292930;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#777780,#e5e5ea);border-radius:10px}
+.btn{border:1px solid #55555f;background:#e7e7eb;color:#111116;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:750}.btn:hover{background:white}.btn.ghost{background:#202027;color:#e6e6eb;border-color:#3a3a43}.btn.danger{background:#2a1719;color:#efaaaa;border-color:#553034}
+.btn.small{padding:7px 10px;font-size:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+input,textarea,select{width:100%;background:#0c0c10;color:#f3f3f5;border:1px solid #35353e;border-radius:9px;padding:11px 12px;font-size:12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#9c9ca7}textarea{min-height:86px;resize:vertical}
+.field{margin:12px 0}.field label{display:block;color:#a3a3ad;font-size:10px;margin:0 0 7px;letter-spacing:.4px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.table{width:100%;border-collapse:collapse;font-size:11px}.table th{text-align:left;color:#777781;font-weight:500;padding:10px 7px;border-bottom:1px solid var(--line)}.table td{padding:12px 7px;border-bottom:1px solid #24242b;color:#d7d7dd;vertical-align:top}.table tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#24242b;color:#c9c9d1;font-size:9px}.tag.good{color:var(--green);background:#14251b}.tag.wait{color:var(--yellow);background:#292313}
+.empty{padding:22px;text-align:center;color:#777781;font-size:12px;border:1px dashed #393942;border-radius:12px}
+.producer{border:1px solid #55555f;background:linear-gradient(120deg,#24242c,#141419);border-radius:15px;padding:19px}.producer-title{font-size:10px;letter-spacing:2px;color:#c4c4cc}.producer p{font-size:13px;line-height:1.65;color:#e3e3e8;margin:10px 0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #25252c;font-size:12px;color:#d4d4da}.task:last-child{border:0}.task input{width:auto;margin-top:2px;accent-color:#ddd}
+.section{display:none}.section.active{display:block}.mobile-head{display:none}
+.notice{border:1px solid #51452a;background:#211d13;color:#d9c58e;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.6;margin-bottom:16px}
+footer{color:#5f5f68;font-size:10px;margin-top:25px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:13px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:23px;padding:5px 8px}.brand-sub{padding:0 9px 12px}.nav-label,.sidebar-foot{display:none}.navwrap{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}.nav{white-space:nowrap;width:auto;padding:10px;font-size:11px}.nav .ico{display:none}main{padding:22px 14px 50px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.top{align-items:flex-start}.pill{font-size:9px}.table{min-width:550px}.table-wrap{overflow:auto}}
+@media(min-width:851px) and (max-width:1100px){.span-3{grid-column:span 6}.span-4,.span-5,.span-7,.span-8{grid-column:span 12}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">ALVI</div><div class="brand-sub">PRODUCER / ARTIST HQ</div>
+  <div class="nav-label">УПРАВЛЕНИЕ</div>
+  <div class="navwrap">
+    <button class="nav active" data-page="overview"><span class="ico">◈</span>Пульт продюсера</button>
+    <button class="nav" data-page="ads"><span class="ico">↗</span>Реклама</button>
+    <button class="nav" data-page="promotion"><span class="ico">◎</span>Продвижение</button>
+    <button class="nav" data-page="creators"><span class="ico">✳</span>Блогеры</button>
+    <button class="nav" data-page="pr"><span class="ico">✉</span>PR и СМИ</button>
+    <button class="nav" data-page="content"><span class="ico">▤</span>Контент</button>
+    <button class="nav" data-page="releases"><span class="ico">♫</span>Релизы</button>
+    <button class="nav" data-page="finance"><span class="ico">₸</span>Финансы</button>
+    <button class="nav" data-page="analytics"><span class="ico">⌁</span>Аналитика</button>
+  </div>
+  <div class="sidebar-foot">PRIVATE WORKSPACE<br>ALVI © 2026 · PERSONAL PRODUCER</div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">ЛИЧНЫЙ ЦЕНТР УПРАВЛЕНИЯ АРТИСТОМ</div><h1 id="pageTitle">Пульт продюсера</h1><div class="sub" id="pageSub">Все направления музыкальной карьеры — в одном месте.</div></div><div class="pill">● ЛИЧНЫЙ РЕЖИМ</div></div>
+
+  <section class="section active" id="overview">
+    <div class="producer">
+      <div class="producer-title">ALVI PRODUCER / ПЛАН НА СЕГОДНЯ</div>
+      <p id="producerAdvice">Сначала подготовим первый релиз и рекламную основу. Не запускай рекламу, пока не готовы трек, короткие видео и понятная цель кампании.</p>
+      <div class="actions"><button class="btn" onclick="go('promotion')">Открыть стратегию</button><button class="btn ghost" onclick="newTask()">＋ Добавить задачу</button></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card span-3"><div class="kpi-label">ПЛАНОВЫЙ БЮДЖЕТ</div><div class="kpi" id="kpiBudget">2 500 000 ₸</div><div class="kpi-note">План на 6 месяцев</div></div>
+      <div class="card span-3"><div class="kpi-label">УЖЕ УЧТЕНО</div><div class="kpi" id="kpiSpent">0 ₸</div><div class="kpi-note">Только внесённые расходы</div></div>
+      <div class="card span-3"><div class="kpi-label">ОСТАТОК ПЛАНА</div><div class="kpi" id="kpiLeft">2 500 000 ₸</div><div class="kpi-note">Не является деньгами на счёте</div></div>
+      <div class="card span-3"><div class="kpi-label">АКТИВНЫЕ ЗАДАЧИ</div><div class="kpi" id="kpiTasks">0</div><div class="kpi-note">Твои рабочие задачи</div></div>
+      <div class="card span-7"><div class="row"><div class="card-title">План запуска артиста</div><span class="tag wait">6 МЕСЯЦЕВ</span></div><div class="card-desc">Этапы продвижения ALVI. Отмечай выполненные шаги в задачах.</div><div id="roadmap"></div></div>
+      <div class="card span-5"><div class="card-title">Ближайшие действия</div><div id="taskList"></div><div class="actions"><button class="btn ghost small" onclick="go('content')">Контент-план</button><button class="btn ghost small" onclick="go('finance')">Бюджет</button></div></div>
+      <div class="card span-12"><div class="card-title">Принцип управления</div><div class="sub">Система предлагает стратегию, готовит материалы и ведёт учёт. Любой реальный рекламный запуск, платное размещение или расход требует отдельного подтверждения и подключения официального аккаунта. Никаких выдуманных показателей или автоматических списаний.</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="ads">
+    <div class="notice">Пока рекламные аккаунты не подключены, здесь можно готовить кампании и считать бюджет. Кнопка «Подготовить кампанию» сохраняет черновик, но не покупает рекламу и не запускает показы.</div>
+    <div class="grid">
+      <div class="card span-5"><div class="card-title">Новая рекламная кампания</div><div class="field"><label>Название кампании</label><input id="adName" placeholder="Например: Первый сингл — тизер"></div><div class="form-grid"><div class="field"><label>Площадка</label><select id="adPlatform"><option>TikTok Ads</option><option>VK Реклама</option><option>Яндекс Директ</option><option>YouTube / Google Ads</option><option>Другое</option></select></div><div class="field"><label>Бюджет, ₸</label><input id="adBudget" type="number" min="0" placeholder="50000"></div></div><div class="field"><label>Цель</label><select id="adGoal"><option>Просмотры видео</option><option>Переходы на музыку</option><option>Рост аудитории</option><option>Прослушивания релиза</option><option>Узнаваемость артиста</option></select></div><div class="field"><label>Ссылка или описание креатива</label><textarea id="adCreative" placeholder="Добавь ссылку на видео или опиши рекламный ролик"></textarea></div><button class="btn" onclick="createAd()">Подготовить кампанию</button></div>
+      <div class="card span-7"><div class="card-title">Рекламный кабинет</div><div class="card-desc">Черновики и статусы кампаний</div><div id="adList" class="empty">Пока нет кампаний. Создай первый черновик.</div><div class="line"></div><div class="card-title">Подключения</div><div class="row"><span class="sub">TikTok Ads / VK / Яндекс / Google</span><span class="tag wait">НЕ ПОДКЛЮЧЕНО</span></div><p class="sub">Для настоящего запуска потребуются рекламный аккаунт, разрешённая API-интеграция и безопасная серверная часть. Секретные ключи нельзя хранить в этом HTML-файле.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="promotion">
+    <div class="grid">
+      <div class="card span-6"><div class="card-title">Стратегия ALVI</div><p class="sub">Образ: альтернативный поп, дерзкий, загадочный, неформальный. География тестирования: Казахстан, Россия и другие страны СНГ. Это стартовая гипотеза, которую нужно корректировать по реальным данным.</p><div class="line"></div><div class="row"><span class="sub">Этап 1 · Упаковка и подготовка</span><span class="tag">МЕСЯЦ 1</span></div><p class="sub">Визуальный стиль, фото, короткие видео, выбор сильного фрагмента песни.</p><div class="row"><span class="sub">Этап 2 · Проверка контента</span><span class="tag">МЕСЯЦ 2</span></div><p class="sub">15–20 роликов, тест форматов, первые небольшие авторы.</p><div class="row"><span class="sub">Этап 3 · Разогрев аудитории</span><span class="tag">МЕСЯЦ 3</span></div><p class="sub">Тизеры, подбор блогеров, подготовка рекламных креативов.</p><div class="row"><span class="sub">Этап 4 · Первый релиз</span><span class="tag">МЕСЯЦ 4</span></div><p class="sub">Основная волна контента и продвижения с контролем эффективности.</p><div class="row"><span class="sub">Этап 5–6 · Масштабирование</span><span class="tag">МЕСЯЦЫ 5–6</span></div><p class="sub">Увеличивать только те размещения, которые подтвердили результат.</p></div>
+      <div class="card span-6"><div class="card-title">Продюсерская рекомендация</div><div class="producer-title">ПЕРВОЕ ПРАВИЛО</div><p class="sub">Не расходовать крупный бюджет на рекламу артиста, пока не проверены несколько видео и не выбран самый сильный музыкальный фрагмент.</p><div class="line"></div><div class="field"><label>Главная цель на ближайшие 30 дней</label><select id="mainGoal"><option>Подготовить первый релиз</option><option>Найти свой формат коротких видео</option><option>Набрать первую активную аудиторию</option><option>Подготовить рекламную кампанию</option></select></div><div class="field"><label>Что уже готово?</label><textarea id="readyState" placeholder="Например: песня записана, есть обложка, клипа пока нет..."></textarea></div><button class="btn" onclick="saveStrategy()">Сохранить стратегию</button><p class="sub" id="strategySaved"></p></div>
+    </div>
+  </section>
+
+  <section class="section" id="creators">
+    <div class="grid"><div class="card span-5"><div class="card-title">Добавить блогера / автора</div><div class="field"><label>Имя или ник</label><input id="creatorName" placeholder="@creator"></div><div class="form-grid"><div class="field"><label>Платформа</label><select id="creatorPlatform"><option>TikTok</option><option>Instagram</option><option>VK</option><option>YouTube</option><option>Другое</option></select></div><div class="field"><label>Цена, ₸</label><input id="creatorPrice" type="number" min="0" placeholder="50000"></div></div><div class="field"><label>Ссылка на профиль</label><input id="creatorLink" placeholder="https://..."></div><div class="field"><label>Заметки / статистика</label><textarea id="creatorNotes" placeholder="Средние просмотры, география, вовлечённость..."></textarea></div><button class="btn" onclick="addCreator()">Добавить в базу</button></div><div class="card span-7"><div class="card-title">База блогеров</div><div id="creatorList" class="empty">База пока пустая. Добавляй проверенных авторов.</div></div></div>
+  </section>
+
+  <section class="section" id="pr">
+    <div class="grid"><div class="card span-6"><div class="card-title">Подготовить PR-письмо</div><div class="field"><label>Кому пишем</label><input id="prTo" placeholder="Редакция / журналист / музыкальный блог"></div><div class="field"><label>Тема</label><input id="prSubject" value="ALVI — новый артист альтернативной поп-сцены"></div><div class="field"><label>Кратко о предложении</label><textarea id="prBrief" placeholder="Расскажи о релизе, истории песни и причине, почему это интересно аудитории"></textarea></div><button class="btn" onclick="makePR()">Сформировать письмо</button></div><div class="card span-6"><div class="card-title">Текст для отправки</div><textarea id="prOutput" placeholder="Готовое письмо появится здесь. Проверь факты и контакты перед отправкой."></textarea><div class="actions"><button class="btn ghost" onclick="copyText('prOutput')">Скопировать письмо</button></div></div><div class="card span-12"><div class="card-title">Медиа-контакты</div><p class="sub">Добавляй реальные редакции и контакты после проверки. Система не будет придумывать журналистов, публикации или договорённости.</p><div class="form-grid"><input id="mediaName" placeholder="Название СМИ / контакт"><input id="mediaLink" placeholder="Сайт или ссылка"></div><div class="actions"><button class="btn ghost" onclick="addMedia()">Добавить контакт</button></div><div id="mediaList"></div></div></div>
+  </section>
+
+  <section class="section" id="content">
+    <div class="grid"><div class="card span-5"><div class="card-title">Добавить публикацию в план</div><div class="field"><label>Идея / название</label><input id="contentName" placeholder="Тизер припева"></div><div class="form-grid"><div class="field"><label>Площадка</label><select id="contentPlatform"><option>TikTok</option><option>Instagram Reels</option><option>VK Клипы</option><option>YouTube Shorts</option></select></div><div class="field"><label>Дата</label><input id="contentDate" type="date"></div></div><div class="field"><label>Описание</label><textarea id="contentNotes" placeholder="Сценарий, хук, подпись..."></textarea></div><button class="btn" onclick="addContent()">Добавить в календарь</button></div><div class="card span-7"><div class="card-title">Контент-календарь</div><div id="contentList" class="empty">Публикаций пока нет.</div></div></div>
+  </section>
+
+  <section class="section" id="releases">
+    <div class="grid"><div class="card span-5"><div class="card-title">Карточка релиза</div><div class="field"><label>Название трека</label><input id="releaseName" placeholder="Название песни"></div><div class="form-grid"><div class="field"><label>Тип</label><select id="releaseType"><option>Сингл</option><option>EP</option><option>Акустическая версия</option><option>Клип</option></select></div><div class="field"><label>Плановая дата</label><input id="releaseDate" type="date"></div></div><div class="field"><label>Статус / что готово</label><textarea id="releaseNotes" placeholder="Мастеринг, обложка, дистрибуция, клип..."></textarea></div><button class="btn" onclick="addRelease()">Сохранить релиз</button></div><div class="card span-7"><div class="card-title">Мои релизы</div><div id="releaseList" class="empty">Добавь первый релиз.</div></div></div>
+  </section>
+
+  <section class="section" id="finance">
+    <div class="grid"><div class="card span-5"><div class="card-title">Параметры бюджета</div><div class="field"><label>Общий бюджет, ₸</label><input id="totalBudget" type="number" value="2500000"></div><div class="field"><label>Резерв, ₸</label><input id="reserveBudget" type="number" value="200000"></div><button class="btn" onclick="saveBudget()">Сохранить бюджет</button><div class="line"></div><div class="kpi-label">Доступный плановый остаток</div><div class="kpi" id="financeLeft">2 500 000 ₸</div><div class="progress"><span id="budgetProgress" style="width:0%"></span></div><div class="sub" id="budgetCaption">Учтено расходов: 0 ₸</div></div><div class="card span-7"><div class="card-title">Учесть расход</div><div class="form-grid"><div class="field"><label>Статья</label><select id="expenseType"><option>Блогеры и UGC</option><option>Реклама</option><option>Музыкальное производство</option><option>Фото и видео</option><option>PR и СМИ</option><option>Бренд и сайт</option><option>Другое</option></select></div><div class="field"><label>Сумма, ₸</label><input id="expenseAmount" type="number" min="0" placeholder="25000"></div></div><div class="field"><label>Комментарий</label><input id="expenseComment" placeholder="За что расход"></div><button class="btn" onclick="addExpense()">Добавить расход</button><div class="line"></div><div id="expenseList" class="empty">Расходов пока нет.</div></div><div class="card span-12"><div class="card-title">План распределения 2 500 000 ₸</div><div class="table-wrap"><table class="table"><thead><tr><th>Направление</th><th>План</th><th>Доля</th></tr></thead><tbody><tr><td>Блогеры и UGC</td><td>750 000 ₸</td><td>30%</td></tr><tr><td>Реклама</td><td>450 000 ₸</td><td>18%</td></tr><tr><td>Музыкальное производство</td><td>450 000 ₸</td><td>18%</td></tr><tr><td>Фото и видео</td><td>300 000 ₸</td><td>12%</td></tr><tr><td>PR и СМИ</td><td>200 000 ₸</td><td>8%</td></tr><tr><td>Бренд и сайт</td><td>150 000 ₸</td><td>6%</td></tr><tr><td>Резерв</td><td>200 000 ₸</td><td>8%</td></tr></tbody></table></div><p class="sub">Это плановая модель, не обязательство потратить всю сумму. Фактические цены и рекламные правила нужно проверять перед каждой кампанией.</p></div></div>
+  </section>
+
+  <section class="section" id="analytics">
+    <div class="notice">Показатели ниже заполняются вручную до подключения аналитики платформ. Нулевые значения означают, что данные ещё не внесены, а не отсутствие аудитории.</div>
+    <div class="grid"><div class="card span-3"><div class="kpi-label">ПРОСМОТРЫ</div><div class="kpi" id="viewKpi">0</div></div><div class="card span-3"><div class="kpi-label">ПЕРЕХОДЫ</div><div class="kpi" id="clickKpi">0</div></div><div class="card span-3"><div class="kpi-label">ПОДПИСКИ</div><div class="kpi" id="followerKpi">0</div></div><div class="card span-3"><div class="kpi-label">ПРОСЛУШИВАНИЯ</div><div class="kpi" id="streamKpi">0</div></div><div class="card span-6"><div class="card-title">Внести результаты</div><div class="form-grid"><div class="field"><label>Просмотры</label><input id="metricViews" type="number" min="0" value="0"></div><div class="field"><label>Переходы</label><input id="metricClicks" type="number" min="0" value="0"></div><div class="field"><label>Новые подписки</label><input id="metricFollowers" type="number" min="0" value="0"></div><div class="field"><label>Прослушивания</label><input id="metricStreams" type="number" min="0" value="0"></div></div><button class="btn" onclick="saveMetrics()">Сохранить показатели</button></div><div class="card span-6"><div class="card-title">Что будет анализировать продюсер</div><p class="sub">Стоимость просмотра и перехода, конверсию в подписку, эффективность блогеров, динамику прослушиваний, результаты каждого креатива и окупаемость расходов — когда появятся реальные данные.</p></div></div>
+  </section>
+  <footer>ALVI PRODUCER · Персональная рабочая система. Данные этого прототипа хранятся локально в браузере на устройстве.</footer>
+</main>
+</div>
+<script>
+const defaults={budget:2500000,reserve:200000,expenses:[],tasks:[{text:"Определить первый сингл и его главную эмоцию",done:false},{text:"Подготовить 3–5 коротких видео с фрагментом песни",done:false},{text:"Собрать визуальные референсы для образа ALVI",done:false}],ads:[],creators:[],media:[],content:[],releases:[],metrics:{views:0,clicks:0,followers:0,streams:0},strategy:{}};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem("alviProducerData")||"{}")}}catch(e){data={...defaults}}
+function save(){localStorage.setItem("alviProducerData",JSON.stringify(data));render()}
+function money(n){return (Number(n)||0).toLocaleString("ru-RU")+" ₸"}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const titles={overview:["Пульт продюсера","Все направления музыкальной карьеры — в одном месте."],ads:["Реклама","Подготовка и контроль рекламных кампаний."],promotion:["Стратегия продвижения","План действий и решения продюсера."],creators:["Блогеры и авторы","База потенциальных рекламных интеграций."],pr:["PR и СМИ","Письма, предложения и проверенные контакты."],content:["Контент","Календарь публикаций и сценарии."],releases:["Музыка и релизы","Планирование синглов, клипов и материалов."],finance:["Финансы","План бюджета, расходы и остаток."],analytics:["Аналитика","Результаты только из внесённых или подключённых данных."]};
+function go(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("pageTitle").textContent=titles[id][0];document.getElementById("pageSub").textContent=titles[id][1];window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function newTask(){let t=prompt("Новая задача для ALVI:");if(t&&t.trim()){data.tasks.push({text:t.trim(),done:false});save()}}
+function taskDone(i,v){data.tasks[i].done=v;save()}
+function render(){
+ const spent=data.expenses.reduce((a,x)=>a+Number(x.amount),0),left=Number(data.budget)-spent;
+ document.getElementById("kpiBudget").textContent=money(data.budget);document.getElementById("kpiSpent").textContent=money(spent);document.getElementById("kpiLeft").textContent=money(left);document.getElementById("kpiTasks").textContent=data.tasks.filter(t=>!t.done).length;
+ document.getElementById("financeLeft").textContent=money(left);document.getElementById("budgetCaption").textContent="Учтено расходов: "+money(spent);document.getElementById("budgetProgress").style.width=Math.min(100,spent/Math.max(1,data.budget)*100)+"%";
+ document.getElementById("totalBudget").value=data.budget;document.getElementById("reserveBudget").value=data.reserve;
+ document.getElementById("taskList").innerHTML=data.tasks.length?data.tasks.slice(0,6).map((t,i)=>`<label class="task"><input type="checkbox" ${t.done?"checked":""} onchange="taskDone(${i},this.checked)"><span style="${t.done?"text-decoration:line-through;color:#777":""}">${safe(t.text)}</span></label>`).join(""):'<div class="empty">Задач пока нет.</div>';
+ const phases=["Упаковка артиста и выбор песни","Тест коротких видео и контента","Подготовка рекламной кампании","Первый музыкальный релиз","Масштабирование успешных размещений","Второй этап продвижения и анализ"];
+ document.getElementById("roadmap").innerHTML=phases.map((p,i)=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #25252c"><span class="sub">${i+1}. ${p}</span><span class="tag">${i+1} МЕС.</span></div>`).join("");
+ document.getElementById("adList").innerHTML=data.ads.length?`<div class="table-wrap"><table class="table"><tr><th>Кампания</th><th>Площадка</th><th>Бюджет</th><th>Статус</th></tr>${data.ads.map(a=>`<tr><td>${safe(a.name)}<br><span class="sub">${safe(a.goal)}</span></td><td>${safe(a.platform)}</td><td>${money(a.budget)}</td><td><span class="tag wait">Черновик</span></td></tr>`).join("")}</table></div>`:'<div class="empty">Пока нет кампаний. Создай первый черновик.</div>';
+ document.getElementById("creatorList").innerHTML=data.creators.length?`<div class="table-wrap"><table class="table"><tr><th>Автор</th><th>Платформа</th><th>Цена</th><th>Заметки</th></tr>${data.creators.map(c=>`<tr><td>${safe(c.name)}<br>${c.link?`<a style="color:#bbb" href="${safe(c.link)}" target="_blank" rel="noopener">Профиль ↗</a>`:""}</td><td>${safe(c.platform)}</td><td>${money(c.price)}</td><td>${safe(c.notes)}</td></tr>`).join("")}</table></div>`:'<div class="empty">База пока пустая. Добавляй проверенных авторов.</div>';
+ document.getElementById("mediaList").innerHTML=data.media.map(m=>`<div class="task">${safe(m.name)} — <a style="color:#bbb" href="${safe(m.link)}" target="_blank" rel="noopener">${safe(m.link)}</a></div>`).join("");
+ document.getElementById("contentList").innerHTML=data.content.length?data.content.map(c=>`<div class="task"><div><b>${safe(c.name)}</b><div class="sub">${safe(c.date||"Дата не задана")} · ${safe(c.platform)}</div><div class="sub">${safe(c.notes)}</div></div></div>`).join(""):'<div class="empty">Публикаций пока нет.</div>';
+ document.getElementById("releaseList").innerHTML=data.releases.length?data.releases.map(r=>`<div class="task"><div><b>${safe(r.name)}</b><div class="sub">${safe(r.type)} · ${safe(r.date||"Дата не задана")}</div><div class="sub">${safe(r.notes)}</div></div></div>`).join(""):'<div class="empty">Добавь первый релиз.</div>';
+ document.getElementById("expenseList").innerHTML=data.expenses.length?data.expenses.map(e=>`<div class="task"><div><b>${safe(e.type)} — ${money(e.amount)}</b><div class="sub">${safe(e.comment)}</div></div></div>`).join(""):'<div class="empty">Расходов пока нет.</div>';
+ for(const [k,id] of Object.entries({views:"viewKpi",clicks:"clickKpi",followers:"followerKpi",streams:"streamKpi"}))document.getElementById(id).textContent=Number(data.metrics[k]||0).toLocaleString("ru-RU");
+ for(const [k,id] of Object.entries({views:"metricViews",clicks:"metricClicks",followers:"metricFollowers",streams:"metricStreams"}))document.getElementById(id).value=data.metrics[k]||0;
+ const advice=data.tasks.find(t=>!t.done);document.getElementById("producerAdvice").textContent=advice?"Следующий приоритет: "+advice.text+". Сначала заверши этот шаг, затем переходи к следующему.":"Все текущие задачи отмечены. Добавь следующий шаг и продолжай подготовку релиза.";
+}
+function createAd(){let name=document.getElementById("adName").value.trim(),budget=Number(document.getElementById("adBudget").value);if(!name||budget<=0){alert("Укажи название кампании и бюджет больше нуля.");return}data.ads.push({name,platform:document.getElementById("adPlatform").value,budget,goal:document.getElementById("adGoal").value,creative:document.getElementById("adCreative").value});save();document.getElementById("adName").value="";document.getElementById("adBudget").value="";document.getElementById("adCreative").value="";alert("Черновик сохранён. Реклама не запускалась и деньги не списывались.")}
+function addCreator(){let name=document.getElementById("creatorName").value.trim();if(!name){alert("Укажи имя или ник автора.");return}data.creators.push({name,platform:document.getElementById("creatorPlatform").value,price:Number(document.getElementById("creatorPrice").value),link:document.getElementById("creatorLink").value,notes:document.getElementById("creatorNotes").value});save();["creatorName","creatorPrice","creatorLink","creatorNotes"].forEach(id=>document.getElementById(id).value="")}
+function addMedia(){let name=document.getElementById("mediaName").value.trim(),link=document.getElementById("mediaLink").value.trim();if(!name)return alert("Укажи название контакта.");data.media.push({name,link});save();document.getElementById("mediaName").value="";document.getElementById("mediaLink").value=""}
+function makePR(){let to=document.getElementById("prTo").value.trim(),subject=document.getElementById("prSubject").value,brief=document.getElementById("prBrief").value.trim();if(!brief)return alert("Добавь информацию о релизе или инфоповоде.");document.getElementById("prOutput").value=`Здравствуйте${to?", "+to:""}!\n\nМеня зовут ALVI. Я независимый артист, работаю в направлении альтернативного попа.\n\n${brief}\n\nБуду рад(а) обсудить возможность публикации, интервью или знакомства с проектом.\n\nС уважением,\nALVI\n\nТема: ${subject}`}
+function addContent(){let name=document.getElementById("contentName").value.trim();if(!name)return alert("Добавь идею публикации.");data.content.push({name,platform:document.getElementById("contentPlatform").value,date:document.getElementById("contentDate").value,notes:document.getElementById("contentNotes").value});save();["contentName","contentDate","contentNotes"].forEach(id=>document.getElementById(id).value="")}
+function addRelease(){let name=document.getElementById("releaseName").value.trim();if(!name)return alert("Укажи название трека.");data.releases.push({name,type:document.getElementById("releaseType").value,date:document.getElementById("releaseDate").value,notes:document.getElementById("releaseNotes").value});save();["releaseName","releaseDate","releaseNotes"].forEach(id=>document.getElementById(id).value="")}
+function saveBudget(){let b=Number(document.getElementById("totalBudget").value),r=Number(document.getElementById("reserveBudget").value);if(b<=0||r<0||r>b)return alert("Проверь бюджет и резерв.");data.budget=b;data.reserve=r;save()}
+function addExpense(){let amount=Number(document.getElementById("expenseAmount").value);if(amount<=0)return alert("Укажи сумму больше нуля.");data.expenses.push({type:document.getElementById("expenseType").value,amount,comment:document.getElementById("expenseComment").value});save();document.getElementById("expenseAmount").value="";document.getElementById("expenseComment").value=""}
+function saveMetrics(){data.metrics={views:Number(metricViews.value),clicks:Number(metricClicks.value),followers:Number(metricFollowers.value),streams:Number(metricStreams.value)};save()}
+function saveStrategy(){data.strategy={goal:mainGoal.value,state:readyState.value};localStorage.setItem("alviProducerData",JSON.stringify(data));strategySaved.textContent="Стратегия сохранена на этом устройстве."}
+function copyText(id){let el=document.getElementById(id);el.select();document.execCommand("copy");alert("Текст скопирован.")}
+render();
+</script>
+</body>
+</html>
